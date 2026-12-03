@@ -21,7 +21,11 @@ function App() {
   return (
     <div className="App">
       <h1>{dayMessage}</h1>
-      {morning ? <h2>Have you had breakfast yet?</h2> : ""}
+      {morning ? (
+        <h2>Have you had breakfast yet?</h2>
+      ) : (
+        <h2>Have you had lunch yet?</h2>
+      )}
     </div>
   );
 }
