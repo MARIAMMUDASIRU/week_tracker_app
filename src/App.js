@@ -1,7 +1,10 @@
 function App() {
   const time = new Date();
   const day = time.toLocaleString("en-us", { weekday: "long" });
-  const morning = time.getHours() >= 6 && time.getHours() <= 19;
+  const morning = time.getHours() >= 6 && time.getHours() <= 12;
+  const afternoon = time.getHours() >= 13 && time.getHours() <= 17;
+  const evening = time.getHours() >= 18 && time.getHours() <= 20;
+  const bedTime = time.getHours() >= 21 || time.getHours() <= 2;
   let dayMessage;
 
   if (day.toLowerCase() === "monday") {
@@ -21,11 +24,14 @@ function App() {
   return (
     <div className="App">
       <h1>{dayMessage}</h1>
-      {morning ? (
-        <h2>Have you had breakfast yet?</h2>
-      ) : (
-        <h2>Have you had lunch yet?</h2>
-      )}
+
+      {morning ? <h2>Have you had breakfast yet?</h2> : ""}
+
+      {afternoon ? <h2>Have you had lunch yet?</h2> : ""}
+
+      {evening ? <h2>Have you had dinner yet?</h2> : ""}
+
+      {bedTime ? <h2>Don't stay up too late</h2> : ""}
     </div>
   );
 }
