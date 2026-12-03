@@ -17,6 +17,13 @@ function App() {
   } else {
     dayMessage = "Stay calm and keep having fun";
   }
+
+  return (
+    <div className="App">
+      <h1>{dayMessage}</h1>
+      {morning ? <h2>Have you had breakfast yet?</h2> : ""}
+    </div>
+  );
 }
 
 export default App;
